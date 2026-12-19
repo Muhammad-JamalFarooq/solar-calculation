@@ -156,7 +156,8 @@ def calc_2025_generation_and_cashback(
     total_cashback = 0.0
     for dt, gen_kwh in monthly.items():
         gen_val = float(gen_kwh)
-        self_kwh = min(gen_val * effective_self_ratio, monthly_bill_kwh)
+        # Need-first: pehle ghar/office ki monthly zaroorat poori, baqi export
+        self_kwh = min(gen_val, monthly_bill_kwh)
         export_kwh = 0.0 if system_type == "Isolated" else max(gen_val - self_kwh, 0.0)
         savings = (self_kwh * tariff_import_pkr) + (export_kwh * effective_export_rate)
         total_cashback += savings
